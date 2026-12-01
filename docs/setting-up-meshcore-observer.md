@@ -34,6 +34,8 @@ After the first flash, configure the radio, device name, Wi-Fi, and MQTT setting
 - In the observer flasher, click Console to open the serial console
 - Run commands for connectivity in the Gulf Coast Mesh
 
+> **Warning:** A board without PSRAM, such as the **Heltec V3**, only keeps **2** MQTT broker connections active at once, even though more can be saved. A board with PSRAM, such as the **Heltec V4**, supports up to 5 active connections. The commands below configure broker slot 3 (`mqtt3.*`), which is correct on a Heltec V4. **On a Heltec V3, use slot 2 instead** (see below) or the GCM broker will be saved but will never actually connect, since slots 1 and 2 are the only ones a non-PSRAM board keeps active.
+
 ```text
 # System level settings for your observer on the Gulf Coast Mesh
 
@@ -71,6 +73,18 @@ set repeat off
 
 reboot
 ```
+
+### Heltec V3 (and other non-PSRAM boards)
+
+A Heltec V3 cannot hold 3 active MQTT connections, so swap the GCM broker into slot 2 instead of slot 3. This replaces the default `analyzer-eu` preset in slot 2; slot 1 (`analyzer-us`) is unaffected.
+
+```text
+set mqtt2.preset custom
+set mqtt2.server wss://mqtt.gulfcoastmesh.org:443
+set mqtt2.audience mqtt.gulfcoastmesh.org
+```
+
+Then skip the `mqtt3.*` lines above, or set `mqtt3.preset none` if you already ran them.
 
 &nbsp;
 
