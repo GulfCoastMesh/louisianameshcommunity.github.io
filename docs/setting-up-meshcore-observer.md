@@ -34,6 +34,8 @@ After the first flash, configure the radio, device name, Wi-Fi, and MQTT setting
 - In the observer flasher, click Console to open the serial console
 - Run commands for connectivity in the Gulf Coast Mesh
 
+> **Warning:** A Heltec V3 can only hold 2 active MQTT connections at once. The commands below use slot 3, which works on a Heltec V4 but not a V3. On a V3, use slot 2 instead (below).
+
 ```text
 # System level settings for your observer on the Gulf Coast Mesh
 
@@ -71,6 +73,18 @@ set repeat off
 
 reboot
 ```
+
+### Heltec V3
+
+Use slot 2 instead of slot 3. This replaces the default `analyzer-eu` preset in slot 2; slot 1 (`analyzer-us`) is unaffected.
+
+```text
+set mqtt2.preset custom
+set mqtt2.server wss://mqtt.gulfcoastmesh.org:443
+set mqtt2.audience mqtt.gulfcoastmesh.org
+```
+
+Then skip the `mqtt3.*` lines above, or set `mqtt3.preset none` if you already ran them.
 
 &nbsp;
 
