@@ -20,6 +20,11 @@ A few leading members of the Gulf Coast Mesh are affiliated with **Grumpy Mesh**
 
 > To avoid bias in our recommendations, parties unaffiliated with Grumpy Mesh update our device recommendations.
 
+### SpecFive
+We are in partnership with **[SpecFive](https://specfive.com)**, a mesh radio maker based in Texas. They have set up a discount code for Gulf Coast Mesh members: `gulfcoast5`.
+
+> We have not received monetary compensation from SpecFive.
+
 ---
 
 ## Affiliates
